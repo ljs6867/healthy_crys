@@ -9,7 +9,7 @@ a{color:var(--act)}:focus-visible{outline:3px solid #f2a541;outline-offset:2px}[
 .brand{display:flex;align-items:center;gap:10px;padding-block:10px;font-weight:700;font-size:18px}.brand img{width:36px;height:36px;border-radius:8px;border:1px solid var(--line)}
 /* 탭 */
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-nav .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding-inline:max(6px,3vw)}
+nav .in{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding-inline:max(6px,3vw)}
 nav button{min-height:56px;border:0;border-bottom:4px solid transparent;background:none;color:var(--sub);font:600 16px/1.25 inherit;font-family:inherit;padding:6px 2px;cursor:pointer}
 nav button[aria-selected=true]{color:var(--act);border-color:var(--red);font-weight:700}
 /* 안내 화면 */
@@ -49,3 +49,8 @@ table{width:100%;border-collapse:collapse;margin-top:14px}th{text-align:left;bor
 .gz{position:relative;height:12px;margin:5px 0 6px;border-radius:6px;background:var(--line)}.gz u{position:absolute;inset-block:0;background:light-dark(#8fb0e6,#4568a8);border-radius:6px}.gz i,.gz s{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--act);border:3px solid var(--bg)}.off .gz i{background:light-dark(#c1121f,#ff7a7e)}.gz s{width:12px;height:12px;margin:-6px 0 0 -6px;background:var(--bg);border:2px solid var(--sub)}
 #hint{color:var(--act);font-weight:600;font-size:15px}
 @media(max-width:700px){.num{grid-template-columns:minmax(0,1fr) auto}.num .right{text-align:right;max-width:52vw}.num .gauge{grid-column:1/-1}.seg{width:100%}.seg button{flex:1}}
+
+/* 식단 */
+.days{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}.days button{min-height:56px;padding:4px 2px;border:1px solid var(--act);border-radius:6px;background:var(--bg);color:var(--act);font-family:inherit;font-size:17px;font-weight:600;line-height:1.25;cursor:pointer}.days small{display:block;font-size:13px}.days [aria-pressed=true]{background:var(--act);color:var(--on)}
+.day{margin-top:26px}.day h3{font-size:20px;padding-bottom:8px;border-bottom:2px solid var(--ink)}.day dl{margin:0}.day dl div{display:grid;grid-template-columns:4em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.day dt{font-weight:700;color:var(--act)}.day dd{margin:0;font-size:18px}
+@media(max-width:700px){.days{grid-template-columns:repeat(4,minmax(0,1fr))}nav button{font-size:14px;letter-spacing:-.03em}}

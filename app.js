@@ -1,11 +1,11 @@
 {
-const $=i=>document.getElementById(i),T=['heart','bone','check','diary'],KEY='checkup-diary';
+const $=i=>document.getElementById(i),T=['heart','bone','check','diet','diary'],KEY='checkup-diary';
 const mem=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{return null}};
 
 /* ---- 탭 ---- */
 let tab='heart';
 const show=(t,top)=>{if(!T.includes(t))t='heart';tab=t;T.forEach(x=>{const on=x===t;$('p-'+x).hidden=!on;$('t-'+x).setAttribute('aria-selected',on);$('t-'+x).tabIndex=on?0:-1});document.querySelector('footer').hidden=t==='diary';mem('checkup-tab',t);if(top)scrollTo(0,0)};
-T.forEach((t,n)=>{$('t-'+t).onclick=()=>{history.replaceState(null,'','#'+t);show(t,true)};$('t-'+t).onkeydown=e=>{const s={ArrowRight:1,ArrowLeft:3}[e.key];if(s){const b=$('t-'+T[(n+s)%4]);b.click();b.focus()}}});
+T.forEach((t,n)=>{$('t-'+t).onclick=()=>{history.replaceState(null,'','#'+t);show(t,true)};$('t-'+t).onkeydown=e=>{const s={ArrowRight:1,ArrowLeft:T.length-1}[e.key];if(s){const b=$('t-'+T[(n+s)%T.length]);b.click();b.focus()}}});
 addEventListener('hashchange',()=>show(location.hash.slice(1),true));
 
 /* ---- 내 수치 (자료는 data.js) ---- */
@@ -26,6 +26,12 @@ const drawNums=(t,only)=>{const box=$('n-'+t),rows=C[t].flatMap(g=>g.r),off=rows
  box.querySelector('.body').replaceChildren(...C[t].map(g=>{const f=g.r.filter(r=>judge(r)[0]==='off'),r=only?f:g.r;if(!r.length)return '';
   const d=mk('details','grp'),s=mk('summary');s.append(mk('h3','',g.t),mk('span','',f.length?'벗어남 '+f.length+'개':g.r.some(x=>judge(x)[0]==='watch')?g.r.length+'개':g.r.length+'개 모두 기준 안'));d.open=only||g.r.length<13;d.append(s,...r.map(numRow));return d}));
  box.querySelectorAll('.seg button').forEach((b,n)=>{b.setAttribute('aria-pressed',!!n===only);b.onclick=()=>drawNums(t,!!n)})};
+
+/* ---- 식단 (자료는 diet.js) ---- */
+const drawDiet=pick=>{const now=(new Date().getDay()+6)%7,D=window.DIET;
+ $('days').replaceChildren(...[...D.map(x=>x.d),'전체'].map((w,n)=>{const b=mk('button','',w);if(n===now){b.append(mk('small','','오늘'))}b.setAttribute('aria-pressed',n===pick);b.onclick=()=>{drawDiet(n);$('days').children[n].focus()};return b}));
+ $('meals').replaceChildren(...(D[pick]?[D[pick]]:D).map(x=>{const e=mk('div','day'),l=mk('dl');e.append(mk('h3','',x.d+'요일'+(x.tag?' · '+x.tag:'')));
+  x.m.forEach((t,n)=>{const r=mk('div');r.append(mk('dt','',['아침','점심','저녁'][n]),mk('dd','',t));l.append(r)});e.append(l);return e}))};
 
 /* ---- 건강일지 ---- */
 const today=()=>{const n=new Date();return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0')};
@@ -84,6 +90,8 @@ $('items').append(...every.map(r=>{const o=mk('option');o.value=r.n;return o}));
 const hint=()=>{const r=every.find(x=>x.n===$('i').value.trim());$('hint').hidden=!r;$('hint').textContent=r?'지난 검진(2026년 7월 4일) '+r.v+(r.u?' '+r.u:'')+(r.lo!=null?', '+(r.low?'':'기준 ')+refOf(r):''):''};
 $('i').addEventListener('input',hint);
 ['heart','bone','check'].forEach(t=>{drawNums(t,false);$('p-'+t).querySelector('.go').onclick=()=>$('n-'+t).scrollIntoView()});
+
+drawDiet((new Date().getDay()+6)%7);$('p-diet').querySelector('.go').onclick=()=>$('n-diet').scrollIntoView();
 
 const start=s=>{s=s||{};reset();$('copy').disabled=true;
  if(s.tab){touched=!!s.touched;if(touched)$('d').value=s.d;$('i').value=s.i;$('c').value=s.c;if(s.edit){edit=s.edit;$('save').textContent='수정 저장';$('cancel').hidden=false}hint()}

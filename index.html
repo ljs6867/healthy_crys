@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>검진 건강수첩</title>
-<meta name="claude:search" content="심장·혈관, 뼈 건강, 추적검사, 건강일지의 네 탭으로 된 한국어 건강관리 앱. 앞의 세 탭은 관련 검진 수치를 기준 범위 막대와 함께 보여주고(전체 또는 기준을 벗어난 것만) 주의사항과 관리 방법을 안내하며, 건강일지 탭에서는 일자·항목·내용을 저장하고 조회한다. 흰 바탕의 빨간 십자 아이콘과 남색 머리 띠가 있는 화면. 건강 다이어리, 검진 결과 관리.">
+<meta name="claude:search" content="심장·혈관, 뼈 건강, 추적검사, 식단, 건강일지의 다섯 탭으로 된 한국어 건강관리 앱. 앞의 세 탭은 관련 검진 수치를 기준 범위 막대와 함께 보여주고(전체 또는 기준을 벗어난 것만) 주의사항과 관리 방법을 안내하고, 식단 탭은 요일별 세 끼를 보여주며, 건강일지 탭에서는 일자·항목·내용을 저장하고 조회한다. 흰 바탕의 빨간 십자 아이콘과 남색 머리 띠가 있는 화면. 건강 다이어리, 검진 결과 관리.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -18,6 +18,7 @@
 <button role="tab" id="t-heart" aria-controls="p-heart" aria-selected="true">심장·혈관</button>
 <button role="tab" id="t-bone" aria-controls="p-bone" aria-selected="false" tabindex="-1">뼈 건강</button>
 <button role="tab" id="t-check" aria-controls="p-check" aria-selected="false" tabindex="-1">추적검사</button>
+<button role="tab" id="t-diet" aria-controls="p-diet" aria-selected="false" tabindex="-1">식단</button>
 <button role="tab" id="t-diary" aria-controls="p-diary" aria-selected="false" tabindex="-1">건강일지</button>
 </div></nav>
 <main>
@@ -67,6 +68,17 @@
 <div class="sec"><div class="in"><h2>크게 걱정하지 않아도 되는 결과</h2><ul class="list"><li><h3>B형간염 항체 있음(2025년)</h3><p>면역이 있어 예방접종이 필요 없습니다.</p></li><li><h3>흉부 X선의 염증 흔적</h3><p>과거에 앓고 지나간 자국으로 의심된다는 뜻입니다.</p></li><li><h3>자궁경부 세포의 위축성 변화</h3><p>노년기에는 정상적으로 있는 변화입니다. 정기검진은 계속 받습니다.</p></li></ul></div></div>
 </section>
 
+<section id="p-diet" role="tabpanel" aria-labelledby="t-diet" hidden>
+<div class="hero"><div class="in"><div><h1>기름은 줄이고 생선, 콩, 채소를 늘린 일주일 식단</h1><p>LDL 174와 관상동맥 석회화, 골감소증, 췌장효소 상승, 지방간, 위염을 함께 생각해 짰습니다. 식단은 진료와 재검사를 대신하지 않습니다.</p><button class="btn go">식단 보기</button></div>
+<svg viewBox="0 0 440 230" role="img" aria-label="한 끼 접시의 절반은 채소, 나머지는 잡곡밥과 단백질 반찬"><circle cx="220" cy="115" r="106" fill="#fff"/><path d="M216 27A88 88 0 0 0 216 203Z" fill="#5f9f5a"/><path d="M224 27A88 88 0 0 1 308 111H224Z" fill="#d9b46a"/><path d="M224 119H308A88 88 0 0 1 224 203Z" fill="#d9796a"/><text x="100" y="108" text-anchor="end">채소</text><text x="100" y="130" text-anchor="end">절반</text><text x="340" y="66">잡곡밥</text><text x="340" y="160">생선·두부</text><text x="340" y="182">살코기</text></svg></div></div>
+<div class="sos"><div class="in"><h2>시작하기 전에 확인</h2><ul><li>음식 알레르기, 신장 질환, 신장결석이 있거나 먹는 약이 있으면 의사나 약사에게 먼저 물어보세요. 이 식단에는 반영되어 있지 않습니다.</li><li>윗배가 심하게 아프고 등으로 퍼지거나 계속 토하면 <strong>응급실</strong>로 가세요.</li></ul></div></div>
+<div class="sec nums" id="n-diet"><div class="in"><h2>일주일 식단</h2><div class="days" id="days" role="group" aria-label="요일 고르기"></div><div id="meals"></div></div></div>
+<div class="sec" style="padding-top:0"><div class="in two"><div><h2>한 끼 기준</h2><ul class="list"><li><h3>양</h3><p>밥 ⅔공기, 손바닥 크기의 단백질 반찬, 채소 2가지</p></li><li><h3>조리법</h3><p>굽기, 찌기, 데치기로 하고 기름은 끼니당 1작은술 정도만 씁니다.</p></li><li><h3>소금 하루 5g 이하</h3><p>국물은 적게 먹고, 멸치는 물에 헹궈 쓰고, 김치는 적게 먹습니다.</p></li><li><h3>저녁 식사</h3><p>눕기 2~3시간 전에 마칩니다.</p></li></ul></div>
+<div><h2>간식은 하루 1~2가지</h2><ul class="list"><li>저지방 우유 1컵</li><li>무가당 요구르트</li><li>무염 견과 한 줌(약 20g)</li><li>작은 과일 1개</li></ul></div></div></div>
+<div class="sec soft"><div class="in two"><div><h2>검진 결과와 식단</h2><ul class="list"><li><h3>LDL 174, 관상동맥 석회화</h3><p>포화지방을 줄이고 생선, 콩, 통곡물, 해조류를 늘립니다.</p></li><li><h3>골감소증, 비타민 D 21.6</h3><p>우유, 두부, 멸치, 등푸른생선, 버섯을 넣었습니다. 비타민 D는 음식만으로 채우기 어려우니 보충제 용량은 의사와 정하세요.</p></li><li><h3>췌장효소, 지방간, 담낭 용종</h3><p>튀김과 과식을 피하고 술을 끊습니다.</p></li><li><h3>위염, 수축기 혈압 124</h3><p>맵고 짠 음식과 국물을 줄입니다.</p></li></ul></div>
+<div class="no"><h2>피할 것</h2><ul class="list"><li>술</li><li>삼겹살, 내장, 가공육</li><li>튀김</li><li>단 음료</li><li>민물회</li><li><h3>달걀노른자는 양을 정해서</h3><p>이 식단에는 일주일에 1개만 넣었습니다. 알맞은 양은 콜레스테롤 진료 때 물어보세요.</p></li></ul></div></div><div class="in"><p class="note">열량과 칼슘을 정확히 계산한 식단은 아닙니다.</p></div></div>
+</section>
+
 <section id="p-diary" role="tabpanel" aria-labelledby="t-diary" hidden>
 <div class="in"><h1>건강일지</h1>
 <form id="add"><div class="r2"><label for="d">일자<input type="date" id="d" required></label><label for="i">항목<input id="i" maxlength="40" required autocomplete="off" list="items"></label></div><datalist id="items"></datalist><p id="hint" role="status" hidden></p>
@@ -78,6 +90,7 @@
 </main>
 <footer class="soft src"><div class="in sec"><p><strong>일반적인 건강 정보이며 진단이나 처방을 대신하지 않습니다.</strong> 2025년과 2026년 7월 4일 검진 결과지를 바탕으로 정리했으며, 담당 의사의 지시가 다르면 의사의 지시를 따르세요. 2026년 12월 27일 정리.</p><p style="margin-top:12px">주요 참고 자료</p><ul><li><a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6715">질병관리청, 이상지질혈증</a></li><li><a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=1738">질병관리청, 골감소증</a></li><li><a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6298">질병관리청, 담낭 용종</a></li><li><a href="https://synapse.koreamed.org/articles/1516082814">대한소화기학회지, 담낭 용종의 추적관찰</a></li><li><a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=5532">질병관리청, 종양표지자 검사</a></li><li><a href="https://mediahub.seoul.go.kr/archives/2020049">서울시, 지방간 관리</a></li></ul></div></footer>
 <script src="data.js"></script>
+<script src="diet.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
